@@ -25,5 +25,4 @@ public class AddExperienceRequest {
      Date dateDebut;
      Date dateFin;
 
-     UUID studentId ;
 }

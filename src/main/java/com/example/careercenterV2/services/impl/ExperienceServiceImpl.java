@@ -12,6 +12,8 @@ import com.example.careercenterV2.repositories.StudentRepository;
 import com.example.careercenterV2.services.ExperienceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,12 +32,16 @@ public class ExperienceServiceImpl implements ExperienceService {
 
     @Override
     public ExperienceResponse addExperience(AddExperienceRequest experienceRequest)  {
+        //utiliser le token pour recuperer le student
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String email = auth.getName();
 
-        UUID studentId = experienceRequest.getStudentId();
-        Student student = studentRepository.findById(studentId)
+        Student student = studentRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFound(messageSource.getMessage("Student.not.found",null, Locale.getDefault()))) ;
         Experience experience = experienceMapper.requestToEntity(experienceRequest);
-        return experienceMapper.entityToResponse(experienceRepository.save(experience));
+        experience.setStudent(student);
+        experienceRepository.save(experience);
+        return experienceMapper.entityToResponse(experience);
     }
 
     @Override

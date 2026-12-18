@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface FormationRepository extends JpaRepository<Formation, Long> {
 
 
-    Optional<Formation> findByDiplomeObtenue(String diplomeObtenue);
+    Optional<Formation> findByDiplomeObtenueAndStudent(String diplomeObtenue, Student student);
 
     Optional<Formation> findById(long id);
 

@@ -25,5 +25,4 @@ public class AddFormationRequest {
      Date dateFin;
      String diplomeUrl;
 
-     UUID studentId ;
 }

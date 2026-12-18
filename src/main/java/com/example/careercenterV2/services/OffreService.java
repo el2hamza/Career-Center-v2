@@ -1,5 +1,6 @@
 package com.example.careercenterV2.services;
 
+import com.example.careercenterV2.entities.Company;
 import com.example.careercenterV2.entities.Offre;
 import com.example.careercenterV2.models.requests.add.AddOffreRequest;
 import com.example.careercenterV2.models.requests.edit.EditOffreRequest;
@@ -25,7 +26,7 @@ public interface OffreService {
 
     List<OffreResponse> getExpiredOffres() ;
 
-
+    List<OffreResponse> getOffresByCompany() ;
 
 
 }

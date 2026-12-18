@@ -24,5 +24,5 @@ public class AddOffreRequest {
      String state;
      Date datePublication;
      Date dateCloture;
-     UUID companyId;
+
 }

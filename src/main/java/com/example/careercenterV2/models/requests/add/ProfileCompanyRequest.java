@@ -15,7 +15,6 @@ import java.util.UUID;
 @NoArgsConstructor
 public class ProfileCompanyRequest {
 
-    private UUID id;
     private String address;
     private String phone;
     private String city ;

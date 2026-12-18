@@ -14,6 +14,8 @@ import com.example.careercenterV2.services.FormationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -35,14 +37,27 @@ public class FormationServiceImpl implements FormationService {
 
     @Override
     public FormationResponse addFormation(AddFormationRequest formationRequest) {
+        //utiliser le token pour recuperer le student
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String email = auth.getName();
+
+        Student student = studentRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFound(
+                        messageSource.getMessage("Student.not.found", null, LocaleContextHolder.getLocale())
+                ));
+
         //check if formation exist by diplome obtenue
-        Optional<Formation> formationOptional= formationRepository.findByDiplomeObtenue(formationRequest.getDiplomeObtenue());
+        Optional<Formation> formationOptional= formationRepository.findByDiplomeObtenueAndStudent(formationRequest.getDiplomeObtenue(),student);
         if(formationOptional.isPresent()) {
             String errorMessage = messageSource.getMessage("Formation.diplome.AlreadyExists", null, LocaleContextHolder.getLocale());
             throw new ResourceAlreadyExistsException(errorMessage);
         }
         Formation formation = formationMapper.requestToEntity(formationRequest);
-        return formationMapper.entityToResponse(formationRepository.save(formation));
+        formation.setStudent(student);
+        formationRepository.save(formation);
+
+
+        return formationMapper.entityToResponse(formation);
 
     }
 
